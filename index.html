@@ -2,10 +2,9 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/9ca3ee69-7069-497b-a7b4-ff688a2fa891" type="image/png">
+    <link rel="icon" href="https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/9ca3ee69-7069-497b-a7b4-ff688a2fa891" type="image/png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>李柳航的个人博客</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>李柳航的个人网站</title>
     <style>
         * {
             margin: 0;
@@ -32,6 +31,25 @@
             padding-bottom: env(safe-area-inset-bottom);
         }
 
+        .company-link svg,
+        .wechat-slider-btn svg,
+        .follow-button svg,
+        .secret-entry svg {
+            display: inline-block;
+            vertical-align: middle;
+            width: 1.05em;
+            height: 1.05em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .s-dot {
+            fill: currentColor;
+            stroke: none;
+        }
+
         .container {
             max-width: 100%;
             margin: 0 auto;
@@ -50,10 +68,10 @@
 
         .slider-container {
             width: 100%;
-            height: auto;
+            position: relative;
             overflow: hidden;
             margin-bottom: clamp(12px, 3vw, 24px);
-            position: relative;
+            background-color: #1a1a1a;
         }
 
         .slider {
@@ -70,8 +88,9 @@
             left: 0;
             width: 100%;
             height: 100%;
+            background-color: #1a1a1a;
             background-size: cover;
-            background-position: center top;
+            background-position: center center;
             background-repeat: no-repeat;
             opacity: 0;
             transition: opacity 1s ease-in-out;
@@ -84,12 +103,13 @@
         .slider-overlay {
             position: relative;
             width: 100%;
+            min-height: clamp(280px, 42vw, 520px);
             background: rgba(0, 0, 0, 0.55);
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
-            padding: clamp(20px, 5vw, 30px) clamp(10px, 2vw, 20px) clamp(40px, 10vw, 60px);
+            padding: clamp(20px, 5vw, 30px) clamp(10px, 2vw, 20px) clamp(30px, 8vw, 50px);
             z-index: 5;
         }
 
@@ -115,6 +135,9 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
         }
 
         .avatar:hover {
@@ -140,7 +163,6 @@
             padding: 0 clamp(2px, 0.5vw, 6px);
         }
 
-        /* 公司链接按钮放在公司信息下方 */
         .company-link-wrapper {
             margin-top: clamp(6px, 1.5vw, 10px);
         }
@@ -170,14 +192,19 @@
            margin-bottom: clamp(16px, 4vw, 30px);
         }
 
+        .wechat-slider-frame {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
         .wechat-slider-container {
              position: relative;
              width: 100%;
-             max-width: 700px;
-             margin: 0 auto;
-             aspect-ratio: 16 / 9;
+             padding-top: 56.25%;
              border-radius: clamp(6px, 1.5vw, 12px);
              overflow: hidden;
+             background-color: #1a1a1a;
              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
 
@@ -195,8 +222,9 @@
             left: 0;
             width: 100%;
             height: 100%;
+            background-color: #1a1a1a;
             background-size: cover;
-            background-position: center;
+            background-position: center center;
             background-repeat: no-repeat;
             opacity: 0;
             transition: opacity 1s ease-in-out;
@@ -220,6 +248,8 @@
             cursor: pointer;
             z-index: 10;
             transition: background 0.3s ease;
+            padding: 0;
+            line-height: 1;
         }
 
         .wechat-slider-btn:hover {
@@ -248,7 +278,7 @@
             width: clamp(6px, 1.8vw, 12px);
             height: clamp(6px, 1.8vw, 12px);
             border-radius: 50%;
-            background: rgba(255, 255, 0.5);
+            background: rgba(255, 255, 0, 0.5);
             cursor: pointer;
             transition: background 0.3s ease;
         }
@@ -315,7 +345,6 @@
             border-radius: 50%;
             background: var(--secondary-color);
             color: white;
-            font-size: clamp(0.9rem, 3.5vw, 1.4rem);
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
@@ -340,15 +369,21 @@
             transform: scale(1);
         }
 
-        .social-icon:hover i {
-            transform: rotateY(360deg);
-            color: white;
-        }
-
-        .social-icon i {
+        .social-icon img {
             position: relative;
             z-index: 2;
+            width: 52%;
+            height: 52%;
+            object-fit: contain;
+            border: 0;
+            background: transparent;
+            filter: brightness(0) invert(1);
+            -webkit-filter: brightness(0) invert(1);
             transition: transform 0.6s ease;
+        }
+
+        .social-icon:hover img {
+            transform: rotateY(360deg);
         }
 
         .more-platform-link {
@@ -430,6 +465,29 @@
             text-align: center;
         }
 
+        .secret-entry {
+            display: inline-block;
+            margin-left: 6px;
+            vertical-align: -1px;
+            line-height: 1;
+            padding: 2px;
+            opacity: 0.22;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .secret-entry svg {
+            display: block;
+            width: 11px;
+            height: 11px;
+            fill: #ff6b81;
+            stroke: none;
+        }
+        .secret-entry:hover,
+        .secret-entry:active {
+            opacity: 0.75;
+            transform: scale(1.25);
+        }
+
         .modal {
             display: none;
             position: fixed;
@@ -485,9 +543,6 @@
         }
 
         @media (max-width: 524px) {
-            .slider-overlay {
-                padding-bottom: 50px;
-            }
             .wechat-slider-btn {
                 width: 26px;
                 height: 26px;
@@ -500,17 +555,16 @@
             }
         }
 
-        @media (max-height: 857px) {
-            .slider-overlay {
-                padding-top: 15px;
-                padding-bottom: 45px;
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 24px;
             }
-        }
-
-        /* 电脑端第二个背景图缩小 */
-        @media (min-width: 768px) {
-            .slide:nth-child(2) {
-                background-size: 70% auto;
+            .profile-info p {
+                font-size: 1rem;
+            }
+            .section-title {
+                margin: 36px 0 18px;
+                font-size: 1.8rem;
             }
         }
     </style>
@@ -518,19 +572,26 @@
 <body>
     <div class="slider-container">
         <div class="slider">
-            <div class="slide active" style="background-image: url('https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/ab8a27cb-ccf0-4ad8-b4e0-20dd52d36e25')"></div>
-            <div class="slide" style="background-image: url('https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/17679ac4-0b46-467d-8c42-2b2e217f7fd7')"></div>
+            <div class="slide active" style="background-image: url('https://hive.forms.usercontent.microsoft/images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/6100fdfb-f7e0-4902-b925-4254d608747a')"></div>
+            <div class="slide" style="background-image: url('https://hive.forms.usercontent.microsoft/images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/1cadb1c3-02bc-40bc-9158-63770ec5d14a')"></div>
+            <div class="slide" style="background-image: url('https://hive.forms.usercontent.microsoft/images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/b9c60cfb-4adf-4d79-b567-217c13062eb0')"></div>
+            <div class="slide" style="background-image: url('https://hive.forms.usercontent.microsoft/images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/958a4ff7-341f-4726-8a21-82c59f3e67a3')"></div>
         </div>
         <div class="slider-overlay">
             <div class="profile-header">
-                <img src="https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/9ca3ee69-7069-497b-a7b4-ff688a2fa891" alt="我的头像" class="avatar">
+                <img src="https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/9ca3ee69-7069-497b-a7b4-ff688a2fa891" alt="我的头像" class="avatar" id="avatar">
                 <div class="profile-info">
                     <h1>李柳航</h1>
                     <p>计算机爱好者、影迷、学生</p>
-                    <p class="company">昆象云科技、永慕智创软件工作室（永慕科技）</p>
+                    <p class="company">昆象云科技、永慕智创软件工作室（永慕科技）创始人</p>
                     <div class="company-link-wrapper">
                         <a href="https://yongmukeji.top" target="_blank" class="company-link" rel="noopener noreferrer">
-                            访问永慕智创软件工作室&lt;原永慕科技&gt;官网 <i class="fas fa-external-link-alt"></i>
+                            永慕智创软件工作室（永慕科技）官网
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M17 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5"/>
+                                <path d="M12 4h8v8"/>
+                                <path d="M20 4L11 13"/>
+                            </svg>
                         </a>
                     </div>
                 </div>
@@ -540,23 +601,35 @@
 
     <div class="container">
         <section class="wechat-section">
-            <div class="wechat-slider-container">
-                <div class="wechat-slider">
-                    <div class="wechat-slide active" style="background-image: url('https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/f0fcc599-1328-4eb1-9033-19bad87296fd')"></div>
-                    <div class="wechat-slide" style="background-image: url('https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/4b7aa816-52ba-47fc-a287-12a603f4e995')"></div>
-                </div>
-                <button class="wechat-slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                <button class="wechat-slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
-                <div class="wechat-slider-dots">
-                    <span class="dot active" data-index="0"></span>
-                    <span class="dot" data-index="1"></span>
+            <div class="wechat-slider-frame">
+                <div class="wechat-slider-container">
+                    <div class="wechat-slider">
+                        <div class="wechat-slide active" style="background-image: url('https://hive.forms.usercontent.microsoft/images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/4b7aa816-52ba-47fc-a287-12a603f4e995')"></div>
+                    </div>
+                    <button class="wechat-slider-btn prev-btn" aria-label="上一张">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12l8 8"/></svg>
+                    </button>
+                    <button class="wechat-slider-btn next-btn" aria-label="下一张">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+                    </button>
+                    <div class="wechat-slider-dots">
+                        <span class="dot active" data-index="0"></span>
+                    </div>
                 </div>
             </div>
 
             <h2 class="section-title">公众号文章</h2>
             <div class="follow-button">
                 <a href="https://mp.weixin.qq.com/s/Sq9UvCAbeD-AgfrEHNvOrQ" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-weixin"></i> 关注公众号
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <ellipse cx="9" cy="9.5" rx="6.4" ry="5.4"/>
+                        <ellipse cx="16" cy="15" rx="4.8" ry="4"/>
+                        <circle class="s-dot" cx="6.8" cy="9" r="0.9"/>
+                        <circle class="s-dot" cx="11.2" cy="9" r="0.9"/>
+                        <circle class="s-dot" cx="15" cy="15" r="0.75"/>
+                        <circle class="s-dot" cx="17.8" cy="15" r="0.75"/>
+                    </svg>
+                    关注公众号
                 </a>
             </div>
         </section>
@@ -564,26 +637,26 @@
         <section class="contact-section">
             <h2 class="section-title">联系我</h2>
             <div class="social-icons">
-                <a href="#" class="social-icon" data-platform="weixin" data-qr="weixin-qr.jpg">
-                    <i class="fab fa-weixin"></i>
+                <a href="#" class="social-icon" data-platform="weixin" data-qr="https://hive.forms.usercontent.microsoft/Images/9188040d-6c67-4c5b-b112-36a304b66dad/00000000-0000-0000-0003-bffd409131bf/T0RRH45M4BJGVXSCOEE2GS5JAZ/45d8a087-9416-4a79-825c-3e6d1c818690" aria-label="微信">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/wechat.svg" alt="微信">
                 </a>
-                <a href="https://space.bilibili.com/1083320277" class="social-icon" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-bilibili"></i>
+                <a href="https://space.bilibili.com/1083320277" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="哔哩哔哩">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/bilibili.svg" alt="Bilibili">
                 </a>
-                <a href="#" class="social-icon" data-platform="weibo" data-qr="weibo-qr.jpg">
-                    <i class="fab fa-weibo"></i>
+                <a href="https://weibo.com/llh00" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="微博">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/sinaweibo.svg" alt="微博">
                 </a>
-                <a href="https://v.douyin.com/bFZ7nB9XmLs" class="social-icon" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-tiktok"></i>
+                <a href="https://v.douyin.com/bFZ7nB9XmLs" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="抖音">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg" alt="抖音">
                 </a>
-                <a href="https://github.com/organizations/Yongmu-Technology" class="social-icon" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github"></i>
+                <a href="https://github.com/liliuhang" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg" alt="GitHub">
                 </a>
-                <a href="https://x.com/liliuhang" class="social-icon" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-twitter"></i>
+                <a href="https://x.com/liliuhang" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="X">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg" alt="X">
                 </a>
-                <a href="mailto:liliuhang1124@outlook.com" class="social-icon">
-                    <i class="fas fa-envelope"></i>
+                <a href="mailto:liliuhang1124@outlook.com" class="social-icon" aria-label="邮件">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/microsoftoutlook.svg" alt="Outlook">
                 </a>
                 <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAO__UCRMb9UNzJXUFA1WVc1NjdaT0hCVlEyTkJST1cxMC4u" target="_blank" class="more-platform-link">查看更多平台</a>
             </div>
@@ -597,11 +670,11 @@
                     <h3>友情链接</h3>
                     <ul>
                         <li><a href="https://kunxy.top">昆象云科技官网</a></li>
-                        <li><a href="https://yongmukeji.top">永慕智创软件工作室&lt;原永慕科技&gt;官网</a></li>
+                        <li><a href="https://yongmukeji.top">永慕智创软件工作室（永慕科技）官网</a></li>
                     </ul>
                 </div>
                 <div class="copyright">
-                    <p>&copy; 2025-<span id="year"></span> 李柳航的个人博客 保留所有权利.</p>
+                    <p>&copy; 2025-<span id="year"></span> 李柳航的个人网站 保留所有权利.<a class="secret-entry" id="secret-entry" href="#" aria-label="小彩蛋" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.3-1.2C6 15.2 3 12.4 3 9.1 3 6.4 5.1 4.3 7.7 4.3c1.5 0 3 .7 4.3 2 1.3-1.3 2.8-2 4.3-2C19.9 4.3 22 6.4 22 9.1c0 3.3-3 6.1-7.7 10.3L12 20.6z"/></svg></a></p>
                 </div>
             </div>
         </div>
@@ -616,9 +689,40 @@
     </div>
 
     <script>
+        var SECRET_SITE = "https://love.liliuhang.yongmukeji.top";
+
         document.getElementById('year').textContent = new Date().getFullYear();
 
         document.addEventListener('DOMContentLoaded', function() {
+            var secretEntry = document.getElementById('secret-entry');
+            var secretValid = /^https?:\/\//i.test(SECRET_SITE);
+            if (secretValid) {
+                secretEntry.href = SECRET_SITE;
+                secretEntry.target = '_blank';
+            }
+
+            var avatar = document.getElementById('avatar');
+            function openSecret() {
+                if (!secretValid) return;
+                window.open(SECRET_SITE, '_blank', 'noopener');
+            }
+            if (avatar) {
+                avatar.addEventListener('dblclick', openSecret);
+                var pressTimer = null;
+                avatar.addEventListener('touchstart', function() {
+                    pressTimer = setTimeout(openSecret, 600);
+                }, { passive: true });
+                avatar.addEventListener('touchend', function() {
+                    if (pressTimer) clearTimeout(pressTimer);
+                });
+                avatar.addEventListener('touchmove', function() {
+                    if (pressTimer) clearTimeout(pressTimer);
+                });
+                avatar.addEventListener('touchcancel', function() {
+                    if (pressTimer) clearTimeout(pressTimer);
+                });
+            }
+
             const slides = document.querySelectorAll('.slide');
             let currentSlide = 0;
             function showSlide(n) {
@@ -642,25 +746,26 @@
             const dots = document.querySelectorAll('.dot');
             let currentWechatSlide = 0;
             function showWechatSlide(n) {
+                if (!wechatSlides.length) return;
                 wechatSlides.forEach(s => s.classList.remove('active'));
                 dots.forEach(d => d.classList.remove('active'));
                 currentWechatSlide = (n + wechatSlides.length) % wechatSlides.length;
                 wechatSlides[currentWechatSlide].classList.add('active');
-                dots[currentWechatSlide].classList.add('active');
+                if (dots[currentWechatSlide]) dots[currentWechatSlide].classList.add('active');
             }
             function nextWechatSlide() { showWechatSlide(currentWechatSlide + 1); }
             function prevWechatSlide() { showWechatSlide(currentWechatSlide - 1); }
 
             let wechatInterval = setInterval(nextWechatSlide, 5000);
-            prevBtn.onclick = () => { 
-                clearInterval(wechatInterval); 
-                prevWechatSlide(); 
-                wechatInterval = setInterval(nextWechatSlide, 5000); 
+            prevBtn.onclick = () => {
+                clearInterval(wechatInterval);
+                prevWechatSlide();
+                wechatInterval = setInterval(nextWechatSlide, 5000);
             };
-            nextBtn.onclick = () => { 
-                clearInterval(wechatInterval); 
-                nextWechatSlide(); 
-                wechatInterval = setInterval(nextWechatSlide, 5000); 
+            nextBtn.onclick = () => {
+                clearInterval(wechatInterval);
+                nextWechatSlide();
+                wechatInterval = setInterval(nextWechatSlide, 5000);
             };
             dots.forEach(dot => {
                 dot.onclick = () => {
